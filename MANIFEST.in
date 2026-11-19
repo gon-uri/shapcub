@@ -1,0 +1,8 @@
+# Source distribution (sdist) of shapcub: the package, its tests with their data, and the files that
+# describe and license it. Nothing else of the repository goes in (no docs, notebooks, examples or
+# branding): the tests that read those files skip when they are absent. The wheel holds only the
+# package and LICENSE (pyproject.toml).
+include README.md LICENSE CITATION.cff CHANGELOG.md CONTRIBUTING.md
+graft tests
+prune tests/__pycache__
+global-exclude *.py[cod] __pycache__ .DS_Store ._* *.pkl *.log *.tmp*

@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]  # >= 77: SPDX "license" string and "license-files" (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shapcub"
+version = "0.2.0"
+description = "Shapley values with a stated guarantee: cubature rules with a known interaction degree of exactness, and a practitioner layer that explains models with plain-language plans, checks and figures"
+readme = "README.md"
+requires-python = ">=3.11"   # tested on 3.11, 3.12 and 3.14 (CONTRIBUTING.md, "Testing matrix")
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Gonzalo Uribarri"}]
+keywords = ["shapley values", "explainable ai", "interpretability", "feature attribution",
+            "interactions", "orthogonal arrays", "cubature", "machine learning"]
+# Python versions: those of the test matrix of CONTRIBUTING.md (.github/workflows/tests.yml runs the
+# same matrix).
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+# Lower bounds: the oldest versions the whole test suite passed with (uv pip install
+# --resolution lowest-direct, Python 3.11; CONTRIBUTING.md, "Testing matrix"). matplotlib >= 3.11 is
+# needed for the hatch colour of the remainder lanes (Patch(hatchcolor=...)); matplotlib 3.11 needs
+# Python >= 3.11 and numpy >= 1.25, hence requires-python and the numpy bound.
+dependencies = ["numpy>=1.25"]
+
+[project.urls]
+Homepage = "https://github.com/gon-uri/shapcub"
+Source = "https://github.com/gon-uri/shapcub"
+Documentation = "https://github.com/gon-uri/shapcub/blob/main/docs/index.md"
+Changelog = "https://github.com/gon-uri/shapcub/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+# Everything beyond numpy is optional and imported only inside the functions that need it.
+pandas = ["pandas>=2.1"]
+plot = ["matplotlib>=3.11"]
+shap = ["shap>=0.47"]
+# shapiq 1.8 needs Python >= 3.12; on 3.11 the extra installs nothing and
+# shapcub.shapiq_compat is unavailable.  The wrappers use shapiq internals, hence the upper bound.
+shapiq = ["shapiq>=1.8,<1.9; python_version >= '3.12'"]
+# images and texts: scikit-image (BSD-3), pillow (MIT-CMU), matplotlib (PSF-style); the
+# adapters import torch, torchvision and transformers lazily and are not extras
+image = ["scikit-image", "pillow", "matplotlib>=3.11"]
+language = ["matplotlib>=3.11"]
+all = ["pandas>=2.1", "matplotlib>=3.11", "shap>=0.47", "shapiq>=1.8,<1.9; python_version >= '3.12'",
+       "scikit-image", "pillow"]
+# scikit-learn >= 1.4: the README example uses HistGradientBoostingClassifier(categorical_features="from_dtype")
+test = ["pytest>=7", "scikit-learn>=1.4"]
+# notebook 02 section 4 uses shapiq (Python >= 3.12; on older Pythons that section is skipped)
+notebooks = ["nbformat", "nbclient", "ipykernel", "scikit-learn>=1.4", "pandas>=2.1", "matplotlib>=3.11",
+             "shapiq>=1.8,<1.9; python_version >= '3.12'"]
+
+[tool.setuptools]
+packages = ["shapcub"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: exhaustive checks of the largest arrays (run with --runslow)"]

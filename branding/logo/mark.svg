@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+<title>shapcub</title>
+<defs>
+<clipPath id="L"><rect width="128" height="256"/></clipPath>
+<g id="half" clip-path="url(#L)" stroke-linejoin="round">
+<path stroke-width="28" d="M94 90L66 46L56 102Z"/>
+<path stroke-width="16" d="M140 80L98 82L50 106L18 150L58 196L140 222Z"/>
+</g>
+<g id="facet" clip-path="url(#L)" stroke-linejoin="round">
+<path fill="#15171C" stroke="#15171C" stroke-width="8" opacity=".2" d="M88 90L67 60L60 100Z"/>
+<path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" opacity=".28" d="M18 150L96 172L140 196L140 222L58 196Z"/>
+</g>
+</defs>
+<use xlink:href="#half" fill="#EE5D3B" stroke="#EE5D3B"/>
+<use xlink:href="#half" fill="#4F5FD6" stroke="#4F5FD6" transform="translate(256 0) scale(-1 1)"/>
+<use xlink:href="#facet"/>
+<use xlink:href="#facet" transform="translate(256 0) scale(-1 1)"/>
+<path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" d="M128 134L112 140L100 164L104 188L128 204L152 188L156 164L144 140Z"/>
+<path fill="#15171C" stroke="#15171C" stroke-width="14" stroke-linejoin="round" d="M112 156L144 156L128 172Z"/>
+<circle cx="82" cy="142" r="13" fill="#15171C"/>
+<circle cx="174" cy="142" r="13" fill="#15171C"/>
+<circle cx="86" cy="137" r="4" fill="#FFFFFF"/>
+<circle cx="178" cy="137" r="4" fill="#FFFFFF"/>
+</svg>

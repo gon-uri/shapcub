@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below (preferred-citation)."
+title: "shapcub: Shapley values with a stated guarantee"
+abstract: >-
+  Cubature rules with a known interaction degree of exactness for Shapley values
+  (end-layer rules and orthogonal-array rules), and a practitioner layer that explains
+  models with plain-language plans, guarantee labels, checks and figures.
+type: software
+version: 0.2.0
+license: MIT
+keywords:
+  - Shapley values
+  - explainable machine learning
+  - feature attribution
+  - interactions
+  - orthogonal arrays
+  - cubature
+authors:
+  - family-names: "Uribarri"
+    given-names: "Gonzalo"
+    affiliation: "Stockholm University"
+repository-code: "https://github.com/gon-uri/shapcub"
+url: "https://github.com/gon-uri/shapcub"
+preferred-citation:
+  type: article
+  title: "The Price of Exact Shapley Values: Lower Bounds by Interaction Order, Deterministic Rules, and ArraySHAP"
+  year: 2026
+  status: preprint
+  authors:
+    - family-names: "Uribarri"
+      given-names: "Gonzalo"
+      affiliation: "Stockholm University"

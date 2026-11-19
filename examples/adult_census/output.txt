@@ -1,0 +1,320 @@
+
+====================================================================================================
+Data and model
+====================================================================================================
+Adult census: 45,222 rows, 14 features; trained on 4,000 rows
+model: HistGradientBoostingClassifier(max_depth=3), test accuracy 0.859
+ShapcubNote: background: 100 rows sampled from 4,000 (max_background); to choose the reference rows yourself, pass at most 100 rows or a larger max_background=
+
+====================================================================================================
+Plan (no model call yet)
+====================================================================================================
+shapcub plan · 14 features · background of 100 rows
+  method        hybrid rule
+  why           no budget given: the hybrid is exact if no group of 5 or more features
+                interacts; in the authors' benchmark (black-box models up to 16 features,
+                tree models up to 101) its median error at its own budget was lower than
+                that of the best baseline run in all 26 settings outside that class (at 79
+                and 101 features four baselines were not run); this is not a bound for this
+                model
+  cost          466 coalitions × 100 background rows = 46,600 predictions (no model call
+                yet)
+  exact when    no group of 5 or more features interacts (for example tree models of depth
+                <= 4 on their raw output or margin); otherwise approximate, with no error
+                bound
+  also gives    each feature's effect alone and in full context, the pair values with all
+                other features absent and present (exact for every model); pairwise
+                interaction indices (exact if interaction order <= 3); checks that can only
+                warn
+  alternatives  all coalitions: 16,384 (1,638,400 predictions); exact for every model
+                end-layer rule H(1,1): 30 (3,000 predictions); exact when no group of 3 or
+                more interacts
+                sampling: from 74 (7,400 predictions); random estimate with a standard error
+  notes         background subsampled from 4,000 to 100 rows (max_background)
+                This looks like a tree ensemble: tree-specific algorithms (for example
+                shap.TreeExplainer with feature_perturbation="interventional") are the
+                better choice.
+                Probabilities add interactions of every order through the link function;
+                output="log_odds" is often within the class.
+  terms         coalition = the instance with some features replaced by background values;
+                details and the full option table: plan.details()
+
+====================================================================================================
+One prediction: echo
+====================================================================================================
+ShapcubWarning: WARNING: interactions of 5 or more features detected; the values are approximate.
+(0.2 s)
+Explanation · HistGradientBoostingClassifier → predicted probability of class '>50K' (probability,
+              0 to 1)
+  reference   average over 100 background rows (sampled from 4,000) = 0.269
+              (features replaced independently)
+  explained   1 row, 14 features · prediction 0.155 · difference −0.114
+  method      hybrid rule, exact if interaction order <= 4 · 466 coalitions, 46,600 predictions,
+              1 model call
+  status      WARNING: interactions of 5 or more features detected (see .verdict)
+  next        .plot()   .text()   .plot.waterfall()   .to_pandas()   .verdict
+
+====================================================================================================
+One prediction: table
+====================================================================================================
+shapcub · hybrid rule · 466 coalitions × 100 background rows = 46,600 predictions in 1 model call
+predicted probability of class '>50K' 0.1554 · reference average 0.2691 · difference −0.1137
+values adjusted to add up to the difference (raw gap −0.00011 spread equally; raw values in .raw_values)
+value = alone + pairs + 3+ groups
+
+feature                          value     alone     pairs  3+ groups
+occupation = Machine-op-…      −0.0882   −0.0569   −0.0354    +0.0041
+relationship = Wife            +0.0657   +0.0596   +0.0033    +0.0028
+education = HS-grad            −0.0519   −0.0462   −0.0077    +0.0021
+sex = Female                   −0.0508   −0.0591   −0.0013    +0.0096
+marital status = Married-civ…  +0.0437   +0.0311   +0.0184    −0.0058
+capital gain = 0               −0.0347   −0.0269   −0.0099    +0.0020
+age = 43                       +0.0319   +0.0188   +0.0202    −0.0071
+work class = Private           −0.0097   −0.0053   −0.0054    +0.0010
+hours per week = 40            −0.0080   −0.0124   −0.0008    +0.0052
+capital loss = 0               −0.0063   −0.0017   −0.0042    −0.0004
+education (years) = 9          −0.0035   −0.0065   +0.0004    +0.0026
+sampling weight = 1.43e5       −0.0025   +0.0105   −0.0114    −0.0016
+race = White                   +0.0005   +0.0001   +0.0002    +0.0003
+native country = Greece        +0.0000   +0.0014   −0.0026    +0.0012
+guarantees: alone, pairs exact for every model; value and 3+ groups approximate (see warning)
+
+WARNING: interactions of 5 or more features detected; the values are approximate. See expl.verdict.
+Remedy: goal="exact" (16,384 coalitions, 1,638,400 predictions; exact for every model).
+
+====================================================================================================
+One prediction: text (at most 60 words)
+====================================================================================================
+Predicted probability 0.155 against an average of 0.269 over 100 reference rows (−0.114). Largest contributions: occupation = Machine-op-inspct −0.088 and relationship = Wife +0.066 (39% of all absolute contributions). On average, relationship and sex interact to add +0.045 to the probability beyond their separate contributions. Warning: the checks detected interactions of 5 or more features, so the values are approximate.
+
+====================================================================================================
+One prediction: verdict
+====================================================================================================
+WARNING: interactions of 5 or more features detected; the values are approximate.
+Remedy: goal="exact" (16,384 coalitions, 1,638,400 predictions; exact for every model).
+  ! The values did not add up to the prediction minus the baseline before adjustment (gap
+    −0.00011, 0.028% of the sum of their absolute values). A gap above the rounding level
+    assumed for this model (3.2e-15) means that groups of 5 or more features interact in the
+    explained output (this model, output scale and background), outside the exactness class of
+    the hybrid rule, or that the model output is not deterministic. The size of the gap is not
+    an error bound. Probabilities add interactions of every order through the link function;
+    output="log_odds" is often within the class.
+  ! Two rules computed from the same model calls disagree: the hybrid rule and H(2,2) differ by
+    up to 0.00028 (marital status), 0.31% of the largest value. Above the rounding level this
+    means groups of 5 or more interacting features.
+  ! The pair checks exceed the rounding level (largest row-sum defect 0.0076, occupation;
+    largest midpoint defect 0.0032, education × occupation): groups of 4 or more features
+    interact and the pairwise interaction indices are estimates without guarantee.
+  i A feature the model ignores need not get zero here: the adjustment gives every feature the
+    share +8.0e-6 of the gap, and outside the exactness class the array midpoint and the
+    row-sum correction of the pair indices also leak. Small values and small pair indices are
+    not evidence that a feature matters; "alone", "pairs" and pair_index_raw["trapezoid"] give
+    zero to such a feature for every model.
+  i "alone", "pairs" and the pair values with all other features absent or present are exact
+    for every model; the approximation is entirely in "3+ groups", the values and the indices.
+
+====================================================================================================
+One prediction: figures
+====================================================================================================
+[figure] adult_census/local_composite.png
+[notes of local_composite.png]
+shapcub · plot: each feature's contribution and its three parts, then the largest pair interactions.
+The row "4 other features" is a net bar only; its summed parts: on its own +0.0055, + in pairs
+  −0.013, + in groups of 3+ +0.0025 (each feature's parts are in to_pandas()).
+83 other pairs: sum −0.031 (largest −0.012).
+Reference: average over 100 background rows (sampled from 4,000) = 0.269 (features replaced
+  independently). Computed: hybrid rule · 466 coalitions, 46,600 predictions, 1 model call.
+Guaranteed: contributions, + in groups of 3+: exact if interaction order <= 4; on its own, + in
+  pairs, pair effects with others absent and present: exact for every model; pair index: exact if
+  interaction order <= 3.
+WARNING: interactions of 5 or more features detected; the values are approximate. Remedy:
+  goal="exact" (16,384 coalitions, 1,638,400 predictions; exact for every model).
+Predicted probability 0.155 against an average of 0.269 over 100 reference rows (−0.114). Largest
+  contributions: occupation = Machine-op-inspct −0.088 and relationship = Wife +0.066 (39% of all
+  absolute contributions). On average, relationship and sex interact to add +0.045 to the
+  probability beyond their separate contributions. Warning: the checks detected interactions of 5 or
+  more features, so the values are approximate.
+Too small to draw (values in to_pandas()): work class = Private + in groups of 3+ +0.0010; hours per
+  week = 40 + in pairs −0.00085; capital loss = 0 + in groups of 3+ −0.00042.
+[figure] adult_census/local_composite_annotated.png
+[figure] adult_census/local_bars.png
+[figure] adult_census/local_ledger.png
+[figure] adult_census/local_context.png
+[figure] adult_census/local_waterfall.png
+
+====================================================================================================
+The same prediction on the raw score (log-odds before the link)
+====================================================================================================
+ShapcubNote: background: 100 rows sampled from 4,000 (max_background); to choose the reference rows yourself, pass at most 100 rows or a larger max_background=
+Explanation · HistGradientBoostingClassifier → raw score (margin) of class '>50K'
+              (model's raw score)
+  reference   average over 100 background rows (sampled from 4,000) = −1.99
+              (features replaced independently)
+  explained   1 row, 14 features · prediction −1.69 · difference +0.30
+  method      hybrid rule, exact if interaction order <= 4 · 466 coalitions, 46,600 predictions,
+              1 model call
+  status      No warning: no check detected interactions outside the exactness class of the hybrid
+              rule (exact if interaction order <= 4). This does not prove the values exact.
+  next        .plot()   .text()   .plot.waterfall()   .to_pandas()   .verdict
+
+Raw score −1.69 against an average of −1.99 over 100 reference rows (+0.30). Largest contribution: relationship = Wife +0.82 (23% of all absolute contributions). On average, relationship and sex interact to add +0.42 to the raw score beyond their separate contributions. No check fired; values exact if no group of 5 or more features interacts (pair effect: 4 or more).
+
+No warning: no check detected interactions outside the exactness class of the hybrid rule
+(exact if interaction order <= 4). This does not prove the values exact.
+[figure] adult_census/local_raw_score_composite.png
+[notes of local_raw_score_composite.png]
+shapcub · plot: each feature's contribution and its three parts, then the largest pair interactions.
+The row "4 other features" is larger than the smallest bar above it only because it adds 4 values;
+  each of them alone is smaller. It is a net bar only; its summed parts: on its own +0.11, + in
+  pairs −0.090, + in groups of 3+ +0.014 (each feature's parts are in to_pandas()).
+83 other pairs: sum +0.024 (largest −0.044).
+Reference: average over 100 background rows (sampled from 4,000) = −1.99 (features replaced
+  independently). Computed: hybrid rule · 466 coalitions, 46,600 predictions, 1 model call.
+Guaranteed: contributions, + in groups of 3+: exact if interaction order <= 4; on its own, + in
+  pairs, pair effects with others absent and present: exact for every model; pair index: exact if
+  interaction order <= 3.
+No warning: no check detected interactions outside the exactness class of the hybrid rule (exact if
+  interaction order <= 4). This does not prove the values exact.
+Raw score −1.69 against an average of −1.99 over 100 reference rows (+0.30). Largest contribution:
+  relationship = Wife +0.82 (23% of all absolute contributions). On average, relationship and sex
+  interact to add +0.42 to the raw score beyond their separate contributions. No check fired; values
+  exact if no group of 5 or more features interacts (pair effect: 4 or more).
+Too small to draw (values in to_pandas()): sex = Female + in pairs +0.0054; education = HS-grad + in
+  pairs −0.0032; education = HS-grad + in groups of 3+ −0.0035; and 3 more.
+
+====================================================================================================
+300 rows: plan
+====================================================================================================
+shapcub plan · 14 features · background of 100 rows
+  method        hybrid rule
+  why           no budget given: the hybrid is exact if no group of 5 or more features
+                interacts; in the authors' benchmark (black-box models up to 16 features,
+                tree models up to 101) its median error at its own budget was lower than
+                that of the best baseline run in all 26 settings outside that class (at 79
+                and 101 features four baselines were not run); this is not a bound for this
+                model
+  cost          466 coalitions × 100 background rows = 46,600 predictions (no model call
+                yet)
+  exact when    no group of 5 or more features interacts (for example tree models of depth
+                <= 4 on their raw output or margin); otherwise approximate, with no error
+                bound
+  also gives    each feature's effect alone and in full context, the pair values with all
+                other features absent and present (exact for every model); pairwise
+                interaction indices (exact if interaction order <= 3); checks that can only
+                warn
+  alternatives  all coalitions: 16,384 (1,638,400 predictions); exact for every model
+                end-layer rule H(1,1): 30 (3,000 predictions); exact when no group of 3 or
+                more interacts
+                sampling: from 74 (7,400 predictions); random estimate with a standard error
+  data set      300 rows × 466 coalitions × 100 background rows = 13,980,000 predictions in
+                10 model calls (14,545 coalitions per call within max_memory=256MB)
+  results       640 KB (pair tables of every row kept as float32)
+  notes         background subsampled from 4,000 to 100 rows (max_background)
+                This looks like a tree ensemble: tree-specific algorithms (for example
+                shap.TreeExplainer with feature_perturbation="interventional") are the
+                better choice.
+  terms         coalition = the instance with some features replaced by background values;
+                details and the full option table: plan.details()
+
+====================================================================================================
+300 rows: echo
+====================================================================================================
+shapcub: 300 rows, 10 model calls, 13,980,000 predictions planned
+shapcub: 1/10 model calls · rows 31/300 · about 58 s left
+shapcub: 6/10 model calls · rows 187/300 · about 26 s left
+(62.0 s)
+ExplanationSet · HistGradientBoostingClassifier → raw score (margin) of class '>50K'
+              (model's raw score)
+  reference   average over 100 background rows (sampled from 4,000) = −1.99
+              (features replaced independently)
+  explained   300 rows, 14 features · mean prediction −2.39
+  method      hybrid rule, exact if interaction order <= 4 · 466 coalitions per row,
+              13,980,000 predictions, 10 model calls
+  status      No row was warned: no check detected interactions outside the exactness class of the
+              hybrid rule (exact if interaction order <= 4). This does not prove the values exact.
+  next        .plot()   .plot.dependence(name)   .plot.interactions()   .text()   [i]
+
+====================================================================================================
+300 rows: verdict
+====================================================================================================
+No row was warned: no check detected interactions outside the exactness class of the hybrid
+rule (exact if interaction order <= 4). This does not prove the values exact.
+  rows by status: 300 without warning, 0 warning, 0 fallback
+  largest gap relative to the sum of absolute values: rows 36503, 30904, 29014, 44774, 21579
+
+====================================================================================================
+300 rows: global text (at most 80 words)
+====================================================================================================
+Over 300 rows, the raw score of >50K averaged −2.39 against a reference average of −1.99 (100 background rows). Largest mean absolute contributions (reliance): age 0.64, marital status 0.58 (tied with relationship) and relationship 0.58 (tied with capital gain), together 41% of the total reliance. Higher values of age went with higher contributions (rank correlation +0.83). No check flagged a problem in any row; values exact if no group of 5 or more features interacts.
+
+====================================================================================================
+300 rows: importance table
+====================================================================================================
+                   reliance  alone  pairs  larger_groups  mean_abs_alone  mean_abs_pairs  mean_abs_larger_groups  abs_share_larger_groups  ci_low  ci_high  tied_with_next
+feature                                                                                                                                                                   
+age                   0.645  0.655 -0.003         -0.008           0.664           0.096                   0.028                    0.036   0.585    0.708           False
+marital status        0.581  0.564  0.017          0.000           0.564           0.107                   0.026                    0.037   0.565    0.596            True
+relationship          0.580  0.572  0.005          0.003           0.572           0.086                   0.028                    0.040   0.547    0.610            True
+capital gain          0.533  0.511  0.024         -0.002           0.511           0.054                   0.010                    0.017   0.408    0.668            True
+hours per week        0.412  0.392  0.023         -0.002           0.396           0.082                   0.021                    0.042   0.356    0.474            True
+occupation            0.403  0.350  0.056         -0.003           0.362           0.104                   0.038                    0.075   0.367    0.441           False
+education             0.359  0.332  0.025          0.002           0.338           0.095                   0.021                    0.046   0.331    0.392           False
+sex                   0.288  0.301 -0.014          0.000           0.301           0.051                   0.005                    0.013   0.271    0.305           False
+education (years)     0.155  0.132  0.029         -0.006           0.136           0.056                   0.015                    0.071   0.135    0.177            True
+sampling weight       0.147  0.119  0.026          0.002           0.137           0.071                   0.017                    0.077   0.132    0.163           False
+work class            0.125  0.092  0.033         -0.000           0.100           0.062                   0.014                    0.078   0.110    0.141            True
+capital loss          0.094  0.086  0.009         -0.001           0.086           0.012                   0.002                    0.016   0.060    0.136           False
+native country        0.038  0.028  0.010         -0.000           0.032           0.016                   0.004                    0.072   0.025    0.054            True
+race                  0.032  0.024  0.008          0.001           0.030           0.013                   0.004                    0.086   0.020    0.047           False
+
+====================================================================================================
+300 rows: figures
+====================================================================================================
+[figure] adult_census/global_summary.png
+[notes of global_summary.png]
+shapcub · summary: the mean |contribution| of each feature beside its contribution in each row.
+Tied (the difference's interval over rows includes 0): marital status ≈ relationship ≈ capital gain
+  ≈ hours per week ≈ occupation; education (years) ≈ sampling weight; and 2 more.
+Parts: each row's bar is turned so that its value points right, then averaged; the parts add up to
+  the reliance and can cancel across rows (absolute sizes: es.to_pandas("importance")).
+Reference: average over 100 background rows (sampled from 4,000) = −1.99 (features replaced
+  independently); explained: 300 rows, 14 features · mean prediction −2.39. Computed: hybrid rule ·
+  466 coalitions per row, 13,980,000 predictions, 10 model calls.
+Guaranteed: contributions, + in groups of 3+: exact if interaction order <= 4; on its own, + in
+  pairs: exact for every model.
+No row was warned: no check detected interactions outside the exactness class of the hybrid rule
+  (exact if interaction order <= 4). This does not prove the values exact.
+Too small to draw (values in to_pandas()): age + in pairs; age + in groups of 3+; marital status +
+  in groups of 3+; relationship + in pairs; relationship + in groups of 3+; capital gain + in groups
+  of 3+; hours per week + in groups of 3+; occupation + in groups of 3+; education + in groups of
+  3+; sex + in groups of 3+; education (years) + in groups of 3+; sampling weight + in groups of 3+;
+  work class + in groups of 3+; capital loss + in pairs; capital loss + in groups of 3+; native
+  country + in pairs; native country + in groups of 3+; race + in pairs; race + in groups of 3+.
+[figure] adult_census/global_importance.png
+[figure] adult_census/global_beeswarm.png
+[figure] adult_census/global_dependence_age.png
+[figure] adult_census/global_dependence_age_pair.png
+[figure] adult_census/global_dependence_relationship.png
+[figure] adult_census/global_interactions.png
+[notes of global_interactions.png]
+shapcub · interactions: the mean absolute pair index of every pair of the 14 most important features
+  (numbers on the cells at or above 45% of the largest, all cells with annotations=True), and the
+  top 10 pairs: mean |pair index|, mean signed index and the share of rows with the same sign. No
+  numbers on the cells, too small to hold them at this size (the Top pairs list and
+  es.to_pandas("pairs") have them).
+Reference: average over 100 background rows (sampled from 4,000) = −1.99 (features replaced
+  independently); explained: 300 rows, 14 features · mean prediction −2.39. Computed: hybrid rule ·
+  466 coalitions per row, 13,980,000 predictions, 10 model calls.
+Guaranteed: pair index: exact if interaction order <= 3.
+No row was warned: no check detected interactions outside the exactness class of the hybrid rule
+  (exact if interaction order <= 4). This does not prove the values exact.
+Over 300 rows, the raw score of >50K averaged −2.39 against a reference average of −1.99 (100
+  background rows). Largest mean absolute contributions (reliance): age 0.64, marital status 0.58
+  (tied with relationship) and relationship 0.58 (tied with capital gain), together 41% of the total
+  reliance. Higher values of age went with higher contributions (rank correlation +0.83). No check
+  flagged a problem in any row; values exact if no group of 5 or more features interacts.
+Draw these notes into the figure with annotations=True; notes=False prints nothing.
+[figure] adult_census/global_waterfall_average.png
+[figure] adult_census/global_compare.png
+[figure] adult_census/global_group_difference_sex.png
+[figure] adult_census/global_summary_highlight_row0.png

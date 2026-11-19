@@ -1,0 +1,27 @@
+# operating system and editors
+.DS_Store
+._*
+*~
+*.swp
+.idea/
+.vscode/
+
+# virtual environments
+.venv/
+venv/
+env/
+
+# Python, pytest and packaging caches and output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+/build/
+/dist/
+
+# files written by the README examples when run from the repository root
+/runs/
+/adult_300.npz

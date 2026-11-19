@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+<title>shapcub</title>
+<defs>
+<clipPath id="L"><rect width="128" height="256"/></clipPath>
+<g id="half" clip-path="url(#L)" stroke-linejoin="round">
+<path stroke-width="28" d="M94 90L66 46L56 102Z"/>
+<path stroke-width="16" d="M140 80L98 82L50 106L18 150L58 196L140 222Z"/>
+</g>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+<rect width="256" height="256" fill="#FFFFFF"/>
+<path fill="#000000" stroke="#000000" stroke-width="16" stroke-linejoin="round" d="M128 134L112 140L100 164L104 188L128 204L152 188L156 164L144 140Z"/>
+<circle cx="82" cy="142" r="13" fill="#000000"/>
+<circle cx="174" cy="142" r="13" fill="#000000"/>
+</mask>
+</defs>
+<g mask="url(#m)" fill="currentColor" stroke="currentColor">
+<use xlink:href="#half"/>
+<use xlink:href="#half" transform="translate(256 0) scale(-1 1)"/>
+</g>
+<path fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round" d="M112 156L144 156L128 172Z"/>
+</svg>

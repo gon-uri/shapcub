@@ -1,0 +1,123 @@
+# Tests of shapcub: the same installs and commands as the testing matrix of CONTRIBUTING.md.
+# No secrets, no publishing: every job installs from the checkout and runs checks only.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OMP_NUM_THREADS: "1"          # the suite's timing and BLAS threads, as in CONTRIBUTING.md
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  # (a) numpy, pytest and scikit-learn only: the tests that need pandas, matplotlib, shap, shapiq or
+  #     nbclient skip, each naming the missing package.  (b) with pandas and matplotlib.
+  suite:
+    name: ${{ matrix.extras }} · py${{ matrix.python }} · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12", "3.14"]
+        extras: ["test", "test,pandas,plot"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: python -m pip install -e ".[${{ matrix.extras }}]"
+      - name: Installed versions
+        run: python -m pip freeze
+      - name: Tests
+        run: python -m pytest -q tests -rs
+
+  # (c) every extra, the slow tests included (shapiq needs Python >= 3.12).
+  full:
+    name: all,test,notebooks · --runslow · py3.12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: python -m pip install -e ".[all,test,notebooks]"
+      - name: Installed versions
+        run: python -m pip freeze
+      - name: Tests (slow included)
+        run: python -m pytest -q tests --runslow -rs
+
+  # sdist and wheel: build, check the metadata and the contents, install the wheel in a fresh
+  # environment outside the checkout and run the README quick start on a scikit-learn model.
+  build:
+    name: build sdist and wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Build
+        run: |
+          python -m pip install build twine
+          python -m build --outdir dist .
+      - name: Check the metadata
+        run: python -m twine check --strict dist/*
+      - name: Check the contents
+        run: |
+          python - <<'EOF'
+          import glob, tarfile, zipfile
+          whl = zipfile.ZipFile(glob.glob("dist/*.whl")[0]).namelist()
+          sdist = [n.split("/", 1)[1] for n in tarfile.open(glob.glob("dist/*.tar.gz")[0]).getnames() if "/" in n]
+          print("wheel:", *whl, sep="\n  ")
+          print("sdist:", *sdist, sep="\n  ")
+          assert all(n.startswith(("shapcub/", "shapcub-")) for n in whl), "wheel holds more than the package"
+          assert any(n.endswith("licenses/LICENSE") for n in whl), "wheel without LICENSE"
+          assert not any("__pycache__" in n or n.endswith(".pyc") for n in whl + sdist)
+          for need in ("README.md", "LICENSE", "CITATION.cff", "CHANGELOG.md", "tests/conftest.py",
+                       "tests/data/worked_example_table.npy"):
+              assert need in sdist, need
+          assert not [n for n in sdist if n.endswith((".DS_Store", ".pkl"))]
+          EOF
+      - name: Install the wheel outside the checkout and run the quick start
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel-env"
+          "$RUNNER_TEMP/wheel-env/bin/python" -m pip install "$(ls "$PWD"/dist/*.whl)[all]" scikit-learn
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-env/bin/python" -I - <<'EOF'
+          import sys
+          import shapcub
+          assert "site-packages" in shapcub.__file__, shapcub.__file__
+          loaded = {"pandas", "matplotlib", "shap", "shapiq"} & set(sys.modules)
+          assert not loaded, f"import shapcub loaded {sorted(loaded)}"
+          import matplotlib
+          matplotlib.use("Agg")
+          from sklearn.datasets import load_diabetes
+          from sklearn.ensemble import RandomForestRegressor
+          from sklearn.model_selection import train_test_split
+          X, y = load_diabetes(return_X_y=True, as_frame=True)
+          X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)
+          model = RandomForestRegressor(n_estimators=50, random_state=0).fit(X_train, y_train)
+          import shapcub                                            # the README quick start
+          expl = shapcub.explain(model, X_test.iloc[0], X_train)
+          fig = expl.plot()
+          print("shapcub", shapcub.__version__, type(fig).__name__, fig.get_size_inches())
+          EOF
