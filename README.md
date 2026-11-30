@@ -564,7 +564,7 @@ small, and are not efficient off the class; the details are in
 shapcub accompanies the paper
 
 > *The Price of Exact Shapley Values: Lower Bounds by Interaction Order, Deterministic Rules, and
-> ArraySHAP*, Gonzalo Uribarri (Stockholm University) et al., 2026.
+> ArraySHAP*, Gonzalo Uribarri and Antonis Matakos (Stockholm University), 2026.
 
 In the library, the lower bounds are `shapcub.theory.lower_bound`, the deterministic rules are
 `shapcub.hermite`, `shapcub.simpson_oa` and `shapcub.hybrid`, and ArraySHAP is the default rule
