@@ -5,9 +5,10 @@ All notable changes to `shapcub` are listed here. The format follows
 [semantic versioning](https://semver.org/spec/v2.0.0.html) (before 1.0, a minor version may change
 the interface).
 
-Neither version has been published yet, so no release dates are given.
+Version 0.2.0 is the first public release. Version 0.1.0 was not published, so it has no
+release date.
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-11-30
 
 The user layer: explain a model's predictions with a plan, guarantee labels, checks, texts and
 figures, on top of the unchanged rules of 0.1.0.
@@ -115,7 +116,7 @@ figures, on top of the unchanged rules of 0.1.0.
   `notebooks`; pandas, matplotlib, shap, shapiq, scikit-image, pillow, torch and transformers are
   imported only by the functions that need them.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - Not published
 
 The cubature rules and their support code (modules `rules`, `designs`, `theory`, `games`,
 `shapiq_compat`; unchanged in 0.2.0).
