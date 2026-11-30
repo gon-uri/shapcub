@@ -220,6 +220,7 @@ def test_the_probability_snippet_gives_the_probability_explanation_without_a_mod
 # ------------------------------------------------------------------ old files
 @pytest.mark.parametrize("path", [OLD / "old_image_v1.shapcub.npz"], ids=lambda p: p.name)
 def test_image_explanations_saved_before_the_fixes_load_and_plot(path):
+    pytest.importorskip("matplotlib")
     if not path.exists():
         pytest.skip(f"{path.name} is not here")
     e = shapcub.load(path)

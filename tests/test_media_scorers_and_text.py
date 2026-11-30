@@ -224,6 +224,7 @@ def test_with_article_puts_one_article_before_the_output_words():
 
 
 def test_output_name_replaces_the_generic_words_everywhere(tmp_path):
+    pytest.importorskip("matplotlib")
     name = 'log-odds of the answer "2"'
     generic = quiet(shapcub.explain_text, _score, "not good at all", removal="delete")
     assert generic.media.output == "the model's score"            # default unchanged
@@ -379,6 +380,7 @@ def test_abbreviations_in_their_own_form_do_not_end_a_sentence(text):
 @pytest.mark.parametrize("path", [OLD / "old_text_v1.shapcub.npz", OLD / "old_image_v1.shapcub.npz"],
                          ids=lambda p: p.name)
 def test_explanations_saved_before_the_fixes_load_and_plot(path):
+    pytest.importorskip("matplotlib")
     if not path.exists():
         pytest.skip(f"{path.name} is not here")
     e = shapcub.load(path)

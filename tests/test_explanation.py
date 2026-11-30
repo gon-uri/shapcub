@@ -135,7 +135,9 @@ def test_build_matches_brute_force_property(seed):
     # exact-for-every-model parts against brute force
     ends = T.end_parts(t)
     assert close(e.alone, ends["a"], scale) and close(e.full_context, ends["c"], scale)
-    assert e.prediction == float(t[-1]) and e.baseline == float(t[0])
+    # two floating-point computations of the same value: equal up to the last bits
+    assert e.prediction == pytest.approx(float(t[-1]), rel=1e-12, abs=1e-12)
+    assert e.baseline == pytest.approx(float(t[0]), rel=1e-12, abs=1e-12)
     if e.pairs_part is not None:
         assert close(e.pairs_part, 0.5 * ends["d0"], scale)
         # the split is exact: higher_part has exactly the error of the values
