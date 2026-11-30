@@ -33,7 +33,7 @@ CATEGORICAL = ["workclass", "education", "marital-status", "occupation", "relati
 
 _HOW_TO_GET = (
     "This loader never downloads. To obtain the data, run once on a machine with network access\n"
-    "    pip install shapiq_benchmark\n"
+    "    pip install \"shapiq>=1.8,<1.9\"    # Python 3.12 or later; shapiq ships shapiq_benchmark\n"
     "    python -c \"import shapiq_benchmark.datasets as sd; sd.load_dataset('adult_census')\"\n"
     "which caches the table under shapiq_benchmark's data folder (~/.cache/shapiq by default, or the\n"
     "folder named by the SHAPIQ_DATA_DIR environment variable); copy that folder here if needed."

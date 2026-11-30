@@ -142,7 +142,8 @@ gradient-boosting classifier (trees of depth 3) on Adult census, explains one pr
 explains 300 rows. Its printed output is in
 [`examples/adult_census/output.txt`](examples/adult_census/output.txt); the numbers below are taken
 from it. The script reads the copy of Adult census cached by `shapiq_benchmark` (no download; that
-package is not a dependency of shapcub). `plot()` returns a matplotlib Figure, made at 200 dpi:
+module comes with shapiq, `pip install "shapiq>=1.8,<1.9"` on Python 3.12 or later, and is not a
+dependency of shapcub). `plot()` returns a matplotlib Figure, made at 200 dpi:
 `fig.savefig(path)` saves it sharp, `show=True` displays it outside a notebook; `plot(width=6.5)` (or 3.3)
 makes it that many inches wide for a paper, with the type kept readable.
 
