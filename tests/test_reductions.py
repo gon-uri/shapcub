@@ -1,4 +1,4 @@
-"""Tests of shapcub.reductions (15 'reductions').
+"""Tests of shapcub.reductions.
 
 Sets come from tests/_set_factory.py (canonical and random kinds, every tier) and, for methods other
 than the hybrid, from per-row tests/_factory.py explanations copied into a factory set. Every

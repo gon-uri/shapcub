@@ -1,4 +1,4 @@
-"""Tests of shapcub._common (test plan 15, package _common)."""
+"""Tests of shapcub._common."""
 import itertools
 import json
 import math

@@ -1,4 +1,4 @@
-"""Tests of shapcub.text_global (15 'text_global').
+"""Tests of shapcub.text_global.
 
 Sets come from tests/_set_factory.py (no model). Every sentence is pinned to the reduction it reports;
 every optional sentence is shown to survive the default cap of 80 words; the cap and the bound of the

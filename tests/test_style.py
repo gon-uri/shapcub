@@ -1,4 +1,4 @@
-"""Tests of shapcub.style (15 'style'): palettes, labels, themes, figures, swarm, helpers."""
+"""Tests of shapcub.style: palettes, labels, themes, figures, swarm, helpers."""
 from __future__ import annotations
 
 import itertools

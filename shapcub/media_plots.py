@@ -226,7 +226,7 @@ def _card_num(x: float, decimals: int | None) -> str:
     return ("−" if x < 0 else "+") + body
 
 
-# ====================================================================== IMAGE VIEWS (image engineer)
+# ====================================================================== IMAGE VIEWS
 # Views of an image explanation: image_plot (the composite), image_overlay, image_links,
 # image_pair (the pair card), image_triple (the triple card). Private names of this section start with
 # _img_ / _IMG_ (the text section has its own).
@@ -1765,7 +1765,7 @@ __all__ += ["image_plot", "image_overlay", "image_links", "image_pair", "image_t
 # ====================================================================== END IMAGE VIEWS
 
 
-# ====================================================================== TEXT VIEWS (text engineer)
+# ====================================================================== TEXT VIEWS
 import contextlib as _contextlib_t
 import re
 import unicodedata
@@ -3983,7 +3983,7 @@ def text_triple(expl, i, j, k, *, context=None, ax=None, width: float | None = N
 # ====================================================================== END TEXT VIEWS
 
 
-# ====================================================================== COMPARE VIEW (figures engineer)
+# ====================================================================== COMPARE VIEW
 # One group of players under two or more outputs of the same game otherwise (same input, same players,
 # same removal): the pair or triple cards one under the other, with a heading per explanation and one
 # shared key. A module function (shapcub.compare_cards), not a method: it takes several explanations,

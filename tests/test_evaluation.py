@@ -1,4 +1,4 @@
-"""Tests of shapcub.evaluation (15 'evaluation'), against brute force."""
+"""Tests of shapcub.evaluation, against brute force."""
 from __future__ import annotations
 
 import math

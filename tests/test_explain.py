@@ -1,4 +1,4 @@
-"""Integration tests of the public entry points (15 "integration"): explain_game
+"""Integration tests of the public entry points: explain_game
 against brute force for every method, models end to end, warnings, errors, plan previews, imports."""
 from __future__ import annotations
 

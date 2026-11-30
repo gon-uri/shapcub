@@ -1,4 +1,4 @@
-"""Tests of shapcub._types (test plan 15, package _types)."""
+"""Tests of shapcub._types."""
 import dataclasses
 import importlib.util
 import inspect

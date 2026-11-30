@@ -1,8 +1,8 @@
 """The ```pycon blocks of the README run as written, on a small synthetic frame that
 stands in for Adult census (names model, X_train, X_test).
 
-Since the practitioner-first rewrite the blocks live in "## Quick start" (one prediction, one data
-set) and "## Explaining a model, step by step"; the practitioner part of the README spans from
+The blocks live in "## Quick start" (one prediction, one data set) and "## Explaining a model,
+step by step"; the practitioner part of the README spans from
 "## Quick start" to "## Learn more" and contains the sections "Is it for my problem?" and "Install"."""
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Tests of shapcub.masking (15 'masking'): every value against a brute-force average."""
+"""Tests of shapcub.masking: every value against a brute-force average."""
 from __future__ import annotations
 
 import warnings

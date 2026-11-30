@@ -1,6 +1,6 @@
 """Tiny local models for the image and text front-end tests: no network, no downloaded weights.
 
-Each front end appends its own section (image engineer: images; text engineer: text). Keep the sections
+Each front end has its own section (images; text). Keep the sections
 independent: other test files import from here.
 """
 from __future__ import annotations
