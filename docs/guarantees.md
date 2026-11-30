@@ -758,15 +758,15 @@ features present or at most b absent, and is exact on 𝒱_{a+b} (n > a+b). For 
 (a = ⌈t/2⌉, b = ⌊t/2⌋) its number of coalitions is R(n,t)(1+O(1/n)). For n ≥ a+b+2, no linear rule
 on those coalitions is exact on 𝒱_{a+b+1}.
 
-**Beyond the class (Theorem "Error of H(a,b) on arbitrary games").** Outside its class, H(a,b)
+**Beyond the class (Theorem "Error of an end-layer rule").** Outside its class, H(a,b)
 weights each dividend of size k > a+b by an explicit constant instead of 1/k; the error, the
 efficiency gap (Σ_k k·e_{a,b}(k)·M_k, with M_k the sum of the size-k dividends), the failure on
 threshold games (for a threshold q with a < q ≤ n − b: all values 0 while every true value is 1/n) and the noise amplification are given
 in closed form.
 
-**The hybrid rule (Proposition "Simpson, published and hybrid rules").** With an orthogonal array of
-strength 5, the array's main-effect contrast gives the Banzhaf value of every player on games of
-order at most 4. The hybrid rule
+**The hybrid rule, ArraySHAP (Theorem "The Simpson rule, the published rule and ArraySHAP").**
+With an orthogonal array of strength 5, the array's main-effect contrast gives the Banzhaf value of
+every player on games of order at most 4. The hybrid rule
 φ̂_i = 7/30·g_i(0) + 1/60·g_i'(0) + 8/15·Bz_i + 7/30·g_i(1) − 1/60·g_i'(1), where g_i(0), g_i'(0),
 g_i(1), g_i'(1) come from the end layers and Bz_i from the array, is exact on 𝒱_4 with at most
 N_A + n² + n + 2 coalitions (N_A rows of the array). Outside 𝒱_4 its quadrature error vanishes for
@@ -774,8 +774,8 @@ dividends of sizes 5 and 6, leaving only the array's aliasing there, and grows l
 k; the theory does not predict that it beats any other method outside its class. For n ≥ 5,
 strength 5 is necessary for the shared-array Simpson rule to be exact on 𝒱_4.
 
-**Order split and pair index (Propositions "Order split and row sums" and "Pairwise interaction
-index").** For every game, φ_i = m({i}) + ½ Σ_j m({i,j}) + ρ_i, where the first two terms are read
+**Order split and pair index (Propositions "Order split and row sums" and "Pair rules").**
+For every game, φ_i = m({i}) + ½ Σ_j m({i,j}) + ρ_i, where the first two terms are read
 from coalitions of size at most 2, so any estimate's remainder has exactly the estimate's error;
 and Σ_{j≠i} I_ij = g_i(1) − g_i(0). The average of the two pair ends is exact on 𝒱_3 and gives 0 to
 a null player; for n ≥ 6 no linear combination of the coalitions read by H(2,2) gives I_ij on 𝒱_4,
