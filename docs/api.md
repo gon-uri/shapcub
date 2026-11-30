@@ -2741,9 +2741,9 @@ verdict.long()
 
 The verdict text with the benchmark context of the hybrid rule added.
 
-For the hybrid rule this adds what the authors' benchmark measured (black-box models up
-to 16 features, tree models up to 101, features replaced independently) and that this
-describes those models, not a bound for yours. For other methods it equals
+For the hybrid rule this adds what the authors' benchmark measured (tabular models with
+12 to 101 features, features replaced independently) and that this describes those
+models, not a bound for yours. For other methods it equals
 `str(verdict)`.
 
 **Returns**

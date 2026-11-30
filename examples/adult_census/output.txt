@@ -12,11 +12,10 @@ Plan (no model call yet)
 shapcub plan · 14 features · background of 100 rows
   method        hybrid rule
   why           no budget given: the hybrid is exact if no group of 5 or more features
-                interacts; in the authors' benchmark (black-box models up to 16 features,
-                tree models up to 101) its median error at its own budget was lower than
-                that of the best baseline run in all 26 settings outside that class (at 79
-                and 101 features four baselines were not run); this is not a bound for this
-                model
+                interacts; in the authors' benchmark (tabular models with 12 to 101
+                features) its median error at its own budget was lower than that of the best
+                of 13 sampling and regression estimators in all 32 settings outside that
+                class; this is not a bound for this model
   cost          466 coalitions × 100 background rows = 46,600 predictions (no model call
                 yet)
   exact when    no group of 5 or more features interacts (for example tree models of depth
@@ -188,11 +187,10 @@ Too small to draw (values in to_pandas()): sex = Female + in pairs +0.0054; educ
 shapcub plan · 14 features · background of 100 rows
   method        hybrid rule
   why           no budget given: the hybrid is exact if no group of 5 or more features
-                interacts; in the authors' benchmark (black-box models up to 16 features,
-                tree models up to 101) its median error at its own budget was lower than
-                that of the best baseline run in all 26 settings outside that class (at 79
-                and 101 features four baselines were not run); this is not a bound for this
-                model
+                interacts; in the authors' benchmark (tabular models with 12 to 101
+                features) its median error at its own budget was lower than that of the best
+                of 13 sampling and regression estimators in all 32 settings outside that
+                class; this is not a bound for this model
   cost          466 coalitions × 100 background rows = 46,600 predictions (no model call
                 yet)
   exact when    no group of 5 or more features interacts (for example tree models of depth
